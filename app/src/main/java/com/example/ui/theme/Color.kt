@@ -1,0 +1,76 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Warm Silk & Deep Lapis Palette
+val LapisPrimaryLight = Color(0xFF1A4B84)
+val OnLapisPrimaryLight = Color(0xFFFFFFFF)
+val LapisContainerLight = Color(0xFFD6E4F7)
+val OnLapisContainerLight = Color(0xFF0A2447)
+
+val TealSecondaryLight = Color(0xFF0E7C7B)
+val OnTealSecondaryLight = Color(0xFFFFFFFF)
+val TealContainerLight = Color(0xFFCFF2F0)
+val OnTealContainerLight = Color(0xFF043736)
+
+val AmberTertiaryLight = Color(0xFFB87E22)
+val OnAmberTertiaryLight = Color(0xFFFFFFFF)
+val AmberContainerLight = Color(0xFFFBE9C8)
+val OnAmberContainerLight = Color(0xFF3E2700)
+
+val BackgroundLight = Color(0xFFFAF9F6)
+val OnBackgroundLight = Color(0xFF131922)
+val SurfaceLight = Color(0xFFFAF9F6)
+val OnSurfaceLight = Color(0xFF131922)
+val SurfaceVariantLight = Color(0xFFECEAE3)
+val OnSurfaceVariantLight = Color(0xFF4A5362)
+val SurfaceContainerLowestLight = Color(0xFFFFFFFF)
+val SurfaceContainerLowLight = Color(0xFFF5F3EE)
+val SurfaceContainerLight = Color(0xFFEFECE6)
+val SurfaceContainerHighLight = Color(0xFFE8E4DC)
+val OutlineLight = Color(0xFFC6C9D0)
+val OutlineVariantLight = Color(0xFFDDDFDF)
+val ErrorLight = Color(0xFFBA1A1A)
+val OnErrorLight = Color(0xFFFFFFFF)
+val ErrorContainerLight = Color(0xFFFFDAD6)
+val OnErrorContainerLight = Color(0xFF410002)
+
+// Dark Theme — Deep Midnight Slate & Luminous Lapis/Teal
+val LapisPrimaryDark = Color(0xFF9AC5F8)
+val OnLapisPrimaryDark = Color(0xFF072B56)
+val LapisContainerDark = Color(0xFF163D6B)
+val OnLapisContainerDark = Color(0xFFD9E9FF)
+
+val TealSecondaryDark = Color(0xFF6DD8D4)
+val OnTealSecondaryDark = Color(0xFF003736)
+val TealContainerDark = Color(0xFF0A4F4E)
+val OnTealContainerDark = Color(0xFFC6F4F2)
+
+val AmberTertiaryDark = Color(0xFFF0C165)
+val OnAmberTertiaryDark = Color(0xFF422C00)
+val AmberContainerDark = Color(0xFF5D4107)
+val OnAmberContainerDark = Color(0xFFFFE5B4)
+
+val BackgroundDark = Color(0xFF0D121A)
+val OnBackgroundDark = Color(0xFFE6EAF2)
+val SurfaceDark = Color(0xFF0D121A)
+val OnSurfaceDark = Color(0xFFE6EAF2)
+val SurfaceVariantDark = Color(0xFF1D2634)
+val OnSurfaceVariantDark = Color(0xFFA7B1C2)
+val SurfaceContainerLowestDark = Color(0xFF090D14)
+val SurfaceContainerLowDark = Color(0xFF141B26)
+val SurfaceContainerDark = Color(0xFF1A2230)
+val SurfaceContainerHighDark = Color(0xFF222C3D)
+val OutlineDark = Color(0xFF455063)
+val OutlineVariantDark = Color(0xFF2A3446)
+val ErrorDark = Color(0xFFFFB4AB)
+val OnErrorDark = Color(0xFF690005)
+val ErrorContainerDark = Color(0xFF93000A)
+val OnErrorContainerDark = Color(0xFFFFDAD6)
+
+// Accent semantic colors (used cleanly inside theme-aware UI)
+val BrandNavyDeep = Color(0xFF102A4C)
+val BrandTealGlow = Color(0xFF28C2B8)
+val BrandGoldGlow = Color(0xFFF2C36B)
+val SuccessGreenLight = Color(0xFF1B7F56)
+val SuccessGreenDark = Color(0xFF6ADBA8)

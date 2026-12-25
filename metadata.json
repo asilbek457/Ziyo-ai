@@ -1,0 +1,6 @@
+{
+  "name": "Ziyo AI",
+  "description": "O'zbek tilidagi aqlli AI yordamchi — suhbat, rasmlar tahlili, tarjima, matn yaratish va reja tuzish vositalari.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

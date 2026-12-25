@@ -1,0 +1,110 @@
+<resources>
+    <string name="app_name">Ziyo AI</string>
+
+    <!-- Navigation -->
+    <string name="nav_chat">Suhbat</string>
+    <string name="nav_tools">Asboblar</string>
+    <string name="nav_history">Tarix</string>
+
+    <!-- Chat Screen -->
+    <string name="chat_title">Ziyo AI</string>
+    <string name="chat_subtitle_ready">Aqlli yordamchi</string>
+    <string name="chat_new">Yangi suhbat</string>
+    <string name="chat_input_placeholder">Savolingizni yozing…</string>
+    <string name="chat_attach_image">Rasm biriktirish</string>
+    <string name="chat_remove_image">Rasmni olib tashlash</string>
+    <string name="chat_send">Yuborish</string>
+    <string name="chat_stop">To‘xtatish</string>
+    <string name="chat_thinking">O‘ylamoqda…</string>
+    <string name="chat_copy">Nusxalash</string>
+    <string name="chat_copied">Nusxalandi</string>
+    <string name="chat_share">Ulashish</string>
+    <string name="chat_retry">Qayta urinish</string>
+    <string name="chat_hero_greeting">Assalomu alaykum!</string>
+    <string name="chat_hero_tagline">Bugun sizga qanday yordam bera olaman? Savol bering, matn yozing yoki rasm yuklang.</string>
+    <string name="chat_image_attached_hint">Rasm tanlandi — savol yozing yoki yuboring</string>
+    <string name="chat_error_empty">Javob bo‘sh qaytdi. Iltimos, qayta urinib ko‘ring.</string>
+    <string name="chat_error_timeout">Javob kutish vaqti tugadi. Internetni tekshirib qayta urining.</string>
+    <string name="chat_error_generic">Xatolik yuz berdi. Qayta urinib ko‘ring.</string>
+    <string name="chat_error_image">Rasmni o‘qib bo‘lmadi. Boshqa rasm tanlang.</string>
+    <string name="chat_default_image_prompt">Ushbu rasmni batafsil tahlil qilib, o‘zbek tilida tushuntirib bering.</string>
+
+    <!-- AI Modes -->
+    <string name="mode_universal">Universal</string>
+    <string name="mode_teacher">O‘qituvchi</string>
+    <string name="mode_coder">Dasturchi</string>
+    <string name="mode_translator">Tarjimon</string>
+
+    <!-- Quick Starters -->
+    <string name="starter_1_title">Tushuntirib ber</string>
+    <string name="starter_1_prompt">Sun’iy intellekt qanday ishlashini oddiy va hayotiy misollar bilan tushuntirib ber.</string>
+    <string name="starter_2_title">Matn yozish</string>
+    <string name="starter_2_prompt">Ishga ariza topshirish uchun qisqa, professional va ta’sirchan xat yozib ber.</string>
+    <string name="starter_3_title">Tarjima</string>
+    <string name="starter_3_prompt">Quyidagi iborani ingliz, rus va turk tillariga tabiiy tarjima qilib ber: “Ilm — eng buyuk boylikdir.”</string>
+    <string name="starter_4_title">Dasturlash</string>
+    <string name="starter_4_prompt">Kotlin tilida oddiy hisoblagich (counter) funksiyasini Jetpack Compose misoli bilan ko‘rsat.</string>
+
+    <!-- Tools Hub -->
+    <string name="tools_title">AI Asboblar</string>
+    <string name="tools_subtitle">Vazifaga mos tayyor aqlli studiya vositalari</string>
+    <string name="tools_banner_title">Tezkor ijod va tahlil</string>
+    <string name="tools_banner_subtitle">Qisqartirish, tarjima, reja va viktorina — bir bosishda</string>
+    <string name="tools_back">Orqaga</string>
+    <string name="tools_run">Yaratish</string>
+    <string name="tools_result">Natija</string>
+    <string name="tools_recent">So‘nggi natijalar</string>
+    <string name="tools_clear">Tozalash</string>
+    <string name="tools_open_in_chat">Suhbatda davom ettirish</string>
+
+    <string name="tool_summarize_title">Matn qisqartirgich</string>
+    <string name="tool_summarize_desc">Uzun maqola va xabarlardan asosiy fikrlarni ajratib beradi</string>
+    <string name="tool_summarize_hint">Qisqartirish kerak bo‘lgan matnni shu yerga joylang…</string>
+
+    <string name="tool_translate_title">Aqlli tarjimon</string>
+    <string name="tool_translate_desc">O‘zbek, ingliz, rus va turk tillari orasida tabiiy tarjima</string>
+    <string name="tool_translate_hint">Tarjima qilinadigan matnni kiriting…</string>
+
+    <string name="tool_writer_title">Matn yozuvchi</string>
+    <string name="tool_writer_desc">Rasmiy xat, insho, e’lon yoki ijtimoiy tarmoq posti</string>
+    <string name="tool_writer_hint">Mavzu va asosiy talablarni yozing (masalan: tug‘ilgan kun tabrigi)…</string>
+
+    <string name="tool_planner_title">Reja tuzuvchi</string>
+    <string name="tool_planner_desc">Maqsadingizni aniq va bajariladigan bosqichlarga ajratadi</string>
+    <string name="tool_planner_hint">Maqsadingizni yozing (masalan: 7 kunda ingliz tilidan suhbatga tayyorlanish)…</string>
+
+    <string name="tool_quiz_title">Viktorina yaratuvchi</string>
+    <string name="tool_quiz_desc">Istalgan mavzuda interaktiv savol-javob test tuzadi</string>
+    <string name="tool_quiz_hint">Mavzuni yozing (masalan: O‘zbekiston tarixi, Astronomiya, Kotlin)…</string>
+
+    <!-- Quiz & Planner -->
+    <string name="quiz_score">Natija: %1$d / %2$d</string>
+    <string name="quiz_correct">To‘g‘ri javob!</string>
+    <string name="quiz_wrong">Noto‘g‘ri. To‘g‘ri javob:</string>
+    <string name="quiz_restart">Qaytadan boshlash</string>
+    <string name="planner_progress">%1$d / %2$d bajarildi</string>
+    <string name="planner_duration">Tavsiya etilgan vaqt: %1$s</string>
+
+    <!-- History & Settings -->
+    <string name="history_title">Tarix va sozlamalar</string>
+    <string name="history_search_hint">Suhbatlarni qidirish…</string>
+    <string name="history_empty_title">Suhbatlar tarixi bo‘sh</string>
+    <string name="history_empty_desc">Barcha yozishmalaringiz shu yerda xavfsiz saqlanadi va istalgan payt davom ettirishingiz mumkin.</string>
+    <string name="history_delete">O‘chirish</string>
+    <string name="history_delete_confirm_title">Suhbatni o‘chirish</string>
+    <string name="history_delete_confirm_body">Ushbu suhbat va barcha xabarlar o‘chiriladi. Davom etasizmi?</string>
+    <string name="history_clear_all">Barchasini tozalash</string>
+    <string name="history_clear_confirm_title">Barcha tarixni tozalash</string>
+    <string name="history_clear_confirm_body">Saqlangan barcha suhbatlar butunlay o‘chiriladi.</string>
+    <string name="action_cancel">Bekor qilish</string>
+    <string name="action_confirm_delete">O‘chirish</string>
+
+    <string name="settings_section">Sozlamalar</string>
+    <string name="settings_theme">Ilova mavzusi</string>
+    <string name="theme_system">Tizim</string>
+    <string name="theme_light">Yorug‘</string>
+    <string name="theme_dark">Qorong‘u</string>
+    <string name="settings_default_mode">Asosiy yordamchi rejimi</string>
+    <string name="settings_about_title">Ziyo AI haqida</string>
+    <string name="settings_about_desc">Aqlli muloqot, rasm tahlili, tarjima, matn yaratish va o‘qish vositalarini birlashtirgan o‘zbek tilidagi zamonaviy AI ilova. Versiya 1.0</string>
+</resources>

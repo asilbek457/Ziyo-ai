@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Hardened Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidAiMode(modeKey) {
+      return modeKey in ['universal', 'teacher', 'coder', 'translator'];
+    }
+
+    function isValidToolKey(toolKey) {
+      return toolKey in ['summarize', 'translate', 'writer', 'planner', 'quiz'];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidChatSession(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+        data.modeKey is string && isValidAiMode(data.modeKey) &&
+        data.lastMessagePreview is string && data.lastMessagePreview.size() <= 200 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidChatMessage(data, userId) {
+      return data.userId == userId &&
+        data.role in ['user', 'model'] &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 20000 &&
+        data.hasError is bool &&
+        (!('localImageUri' in data) || (data.localImageUri is string && data.localImageUri.size() <= 500)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidToolResult(data, userId) {
+      return data.userId == userId &&
+        data.toolKey is string && isValidToolKey(data.toolKey) &&
+        data.inputPreview is string && data.inputPreview.size() >= 1 && data.inputPreview.size() <= 200 &&
+        data.outputText is string && data.outputText.size() >= 1 && data.outputText.size() <= 20000 &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // --- User-Scoped Collections ---
+    match /users/{userId}/chatSessions/{sessionId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(sessionId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(sessionId) &&
+        incoming().keys().hasAll(['userId', 'title', 'modeKey', 'lastMessagePreview', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'title', 'modeKey', 'lastMessagePreview', 'createdAt', 'updatedAt']) &&
+        isValidChatSession(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(sessionId) &&
+        isValidChatSession(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'modeKey', 'lastMessagePreview', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(sessionId);
+
+      match /messages/{messageId} {
+        allow list: if isOwner(userId) && isValidId(sessionId);
+        allow get: if isOwner(userId) && isValidId(sessionId) && isValidId(messageId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(sessionId) &&
+          isValidId(messageId) &&
+          incoming().keys().hasAll(['userId', 'role', 'text', 'hasError', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'role', 'text', 'hasError', 'localImageUri', 'createdAt']) &&
+          isValidChatMessage(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(sessionId) && isValidId(messageId);
+      }
+    }
+
+    match /users/{userId}/toolResults/{resultId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(resultId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(resultId) &&
+        incoming().keys().hasAll(['userId', 'toolKey', 'inputPreview', 'outputText', 'createdAt']) &&
+        incoming().keys().hasOnly(['userId', 'toolKey', 'inputPreview', 'outputText', 'createdAt']) &&
+        isValidToolResult(incoming(), userId);
+
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(resultId);
+    }
+  }
+}
