@@ -62,16 +62,9 @@ jobs:
           echo "Using sdkmanager: $SDKMANAGER"
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
 
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" || true
-
-          # Install exact Android API 37 platform if available on the SDK channel
-          API37_PKG="$("$SDKMANAGER" --sdk_root="$SDK_ROOT" --list 2>/dev/null | awk '{print $1}' | grep -E '^platforms;android-37(\.0)?$' | head -n1 || true)"
-          if [ -n "$API37_PKG" ]; then
-            echo "Installing $API37_PKG"
-            "$SDKMANAGER" --sdk_root="$SDK_ROOT" "$API37_PKG"
-          else
-            echo "API 37 package not listed yet; Gradle will resolve or warn during build."
-          fi
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
+            "platform-tools" \
+            "platforms;android-37"
 
       - name: Set up Gradle with caching
         uses: gradle/actions/setup-gradle@v4
