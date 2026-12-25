@@ -47,16 +47,24 @@ private const val MAX_IMAGE_DIMENSION = 1280
 
 class ZiyoRepository(
     private val context: Context,
-    private val db: FirebaseFirestore
+    private val dbProvider: () -> FirebaseFirestore
 ) {
-    constructor(context: Context) : this(
+    constructor(context: Context, db: FirebaseFirestore) : this(
         context = context.applicationContext,
-        db = FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id)
-        )
+        dbProvider = { db }
     )
 
-    private val auth = Firebase.auth
+    constructor(context: Context) : this(
+        context = context.applicationContext,
+        dbProvider = {
+            FirebaseFirestore.getInstance(
+                context.applicationContext.getString(R.string.firestore_database_id)
+            )
+        }
+    )
+
+    private val db: FirebaseFirestore by lazy { dbProvider() }
+    private val auth by lazy { Firebase.auth }
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     private val _themeMode = MutableStateFlow(

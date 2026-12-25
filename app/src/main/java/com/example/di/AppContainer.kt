@@ -8,12 +8,22 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance(
-        appContext.getString(R.string.firestore_database_id)
-    )
-    val repository: ZiyoRepository = ZiyoRepository(
-        context = appContext,
-        db = firestore
-    )
-    val aiService: GeminiAiService = GeminiAiService()
+
+    // Deferred so MainActivity's first frame commits well within SurfaceSyncGroup's 1000ms window.
+    private val firestore: FirebaseFirestore by lazy {
+        FirebaseFirestore.getInstance(
+            appContext.getString(R.string.firestore_database_id)
+        )
+    }
+
+    val repository: ZiyoRepository by lazy {
+        ZiyoRepository(
+            context = appContext,
+            dbProvider = { firestore }
+        )
+    }
+
+    val aiService: GeminiAiService by lazy {
+        GeminiAiService()
+    }
 }
